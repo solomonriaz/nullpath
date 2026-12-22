@@ -1,0 +1,291 @@
+{
+  "python": "3.13.7",
+  "random programs": {
+    "complete": {
+      "programs": 10000,
+      "reports": 14292,
+      "missed": 0,
+      "wrong": 0
+    },
+    "without looking into calls": {
+      "programs": 1000,
+      "reports": 893,
+      "missed": 377,
+      "wrong": 65
+    },
+    "without remembering conditions": {
+      "programs": 1000,
+      "reports": 1700,
+      "missed": 1,
+      "wrong": 187
+    },
+    "without cases for parameters": {
+      "programs": 1000,
+      "reports": 2581,
+      "missed": 0,
+      "wrong": 411
+    }
+  },
+  "library": {
+    "files": 548,
+    "lines": 282579,
+    "seconds": 14.0,
+    "reports": 26,
+    "verdicts": {
+      "depends on the system": 6,
+      "crashes": 12,
+      "wanted, date(2020) has to fail": 1,
+      "cannot happen": 7
+    },
+    "list": [
+      {
+        "place": "_aix_support.py:57",
+        "line": "out = out.decode(\"utf-8\")",
+        "report": "`out` can be None here, and None has no `decode`",
+        "verdict": "depends on the system"
+      },
+      {
+        "place": "_collections_abc.py:1060",
+        "line": "while stop is None or i < stop:",
+        "report": "`i` can be None here, and None is neither smaller nor larger than something",
+        "verdict": "crashes",
+        "seen": true
+      },
+      {
+        "place": "_collections_abc.py:1067",
+        "line": "i += 1",
+        "report": "`i` can be None here, and None cannot be used in a calculation",
+        "verdict": "crashes",
+        "seen": true
+      },
+      {
+        "place": "_osx_support.py:162",
+        "line": "for line in contents.splitlines():",
+        "report": "`contents` can be None here, and None has no `splitlines`",
+        "verdict": "crashes",
+        "seen": true
+      },
+      {
+        "place": "_pydatetime.py:955",
+        "line": "year, month, day = _check_date_fields(year, month, day)",
+        "report": "`month` can be None here, and _check_date_fields() needs `month` in line 526",
+        "verdict": "wanted, date(2020) has to fail"
+      },
+      {
+        "place": "_pyio.py:1693",
+        "line": "n = len(data)",
+        "report": "`data` can be None here, and None has no length",
+        "verdict": "crashes",
+        "seen": true
+      },
+      {
+        "place": "ctypes/_aix.py:81",
+        "line": "return ld_header.rstrip('\\n')",
+        "report": "`ld_header` can be None here, and None has no `rstrip`",
+        "verdict": "depends on the system"
+      },
+      {
+        "place": "email/charset.py:314",
+        "line": "encoder = partial(encoder_module.header_encode, charset=codec)",
+        "report": "`encoder_module` can be None here, and None has no `header_encode`",
+        "verdict": "crashes",
+        "seen": true
+      },
+      {
+        "place": "email/message.py:764",
+        "line": "if not self.get_param(param, header=header):",
+        "report": "`self.get_param(param, header=header)` can be None here, and get_param() needs `failobj` in line 731",
+        "verdict": "cannot happen"
+      },
+      {
+        "place": "email/message.py:772",
+        "line": "for old_param, old_value in self.get_params(header=header,",
+        "report": "`self.get_params(header=header, unquote=requote)` can be None here, and None cannot be looped over",
+        "verdict": "cannot happen"
+      },
+      {
+        "place": "email/message.py:801",
+        "line": "for p, v in self.get_params(header=header, unquote=requote):",
+        "report": "`self.get_params(header=header, unquote=requote)` can be None here, and None cannot be looped over",
+        "verdict": "cannot happen"
+      },
+      {
+        "place": "email/message.py:841",
+        "line": "for p, v in params[1:]:",
+        "report": "`params` can be None here, and None cannot be indexed",
+        "verdict": "cannot happen"
+      },
+      {
+        "place": "email/message.py:1096",
+        "line": "start = self.get_param('start')",
+        "report": "`self.get_param('start')` can be None here, and get_param() needs `failobj` in line 731",
+        "verdict": "cannot happen"
+      },
+      {
+        "place": "importlib/_bootstrap_external.py:1492",
+        "line": "for hook in sys.path_hooks:",
+        "report": "`sys.path_hooks` can be None here, and None cannot be looped over",
+        "verdict": "crashes",
+        "seen": true
+      },
+      {
+        "place": "modulefinder.py:442",
+        "line": "self._safe_import_hook(parent.__name__, None, fromlist, level=0)",
+        "report": "`parent` can be None here, and None has no `__name__`",
+        "verdict": "cannot happen"
+      },
+      {
+        "place": "posixpath.py:279",
+        "line": "userhome = userhome.rstrip(sep)",
+        "report": "`userhome` can be None here, and None has no `rstrip`",
+        "verdict": "depends on the system"
+      },
+      {
+        "place": "re/_parser.py:858",
+        "line": "raise source.error(err.msg, len(name) + 1) from None",
+        "report": "`name` can be None here, and None has no length",
+        "verdict": "crashes",
+        "seen": true
+      },
+      {
+        "place": "shlex.py:113",
+        "line": "spec = self.sourcehook(self.read_token())",
+        "report": "`self.read_token()` can be None here, and sourcehook() needs `newfile` in line 281",
+        "verdict": "crashes",
+        "seen": true
+      },
+      {
+        "place": "tkinter/__init__.py:162",
+        "line": "major, minor, releaselevel, serial = m.groups()",
+        "report": "`m` can be None here, and None has no `groups`",
+        "verdict": "depends on the system"
+      },
+      {
+        "place": "tkinter/__init__.py:3813",
+        "line": "if len(res) == 1:",
+        "report": "`res` can be None here, and None has no length",
+        "verdict": "depends on the system"
+      },
+      {
+        "place": "turtle.py:2980",
+        "line": "if t11 * t22 - t12 * t21 == 0:",
+        "report": "`t11` can be None here, and None cannot be used in a calculation",
+        "verdict": "crashes",
+        "seen": true
+      },
+      {
+        "place": "turtle.py:2980",
+        "line": "if t11 * t22 - t12 * t21 == 0:",
+        "report": "`t22` can be None here, and None cannot be used in a calculation",
+        "verdict": "crashes",
+        "seen": true
+      },
+      {
+        "place": "turtle.py:2980",
+        "line": "if t11 * t22 - t12 * t21 == 0:",
+        "report": "`t12` can be None here, and None cannot be used in a calculation",
+        "verdict": "crashes",
+        "seen": true
+      },
+      {
+        "place": "turtle.py:2980",
+        "line": "if t11 * t22 - t12 * t21 == 0:",
+        "report": "`t21` can be None here, and None cannot be used in a calculation",
+        "verdict": "crashes",
+        "seen": true
+      },
+      {
+        "place": "unittest/mock.py:215",
+        "line": "func, sig = _get_signature_object(original, instance, skipfirst)",
+        "report": "`_get_signature_object(original, instance, skipfirst)` can be None here, and None cannot be unpacked",
+        "verdict": "depends on the system"
+      },
+      {
+        "place": "uuid.py:220",
+        "line": "int &= ~(0xc000 << 48)",
+        "report": "`int` can be None here, and None cannot be used in a calculation",
+        "verdict": "cannot happen"
+      }
+    ]
+  },
+  "shown": {
+    "shlex": {
+      "error": "TypeError: 'NoneType' object is not subscriptable",
+      "lines": [
+        "string:4",
+        "shlex:113",
+        "shlex:281"
+      ]
+    },
+    "collections.abc, with an end": {
+      "error": "TypeError: '<' not supported between instances of 'NoneType' and 'int'",
+      "lines": [
+        "string:5",
+        "_collections_abc:1060"
+      ]
+    },
+    "collections.abc, without": {
+      "error": "TypeError: unsupported operand type(s) for +=: 'NoneType' and 'int'",
+      "lines": [
+        "string:5",
+        "_collections_abc:1067"
+      ]
+    },
+    "turtle": {
+      "error": "TypeError: unsupported operand type(s) for *: 'int' and 'NoneType'",
+      "lines": [
+        "string:3",
+        "turtle:2980"
+      ]
+    },
+    "_pyio": {
+      "error": "TypeError: object of type 'NoneType' has no len()",
+      "lines": [
+        "string:4",
+        "_pyio:1693"
+      ]
+    },
+    "email.charset": {
+      "error": "AttributeError: 'NoneType' object has no attribute 'header_encode'",
+      "lines": [
+        "string:2",
+        "charset:314"
+      ]
+    },
+    "importlib": {
+      "error": "TypeError: 'NoneType' object is not iterable",
+      "lines": [
+        "_bootstrap_external:1516",
+        "string:4",
+        "_bootstrap:1360",
+        "_bootstrap:1322",
+        "_bootstrap:1262",
+        "_bootstrap_external:1559",
+        "_bootstrap_external:1531",
+        "_bootstrap_external:1518",
+        "_bootstrap_external:1492"
+      ]
+    },
+    "_osx_support": {
+      "error": "AttributeError: 'NoneType' object has no attribute 'splitlines'",
+      "lines": [
+        "string:2",
+        "_osx_support:162"
+      ]
+    },
+    "re, with a lower limit for groups": {
+      "error": "TypeError: object of type 'NoneType' has no len()",
+      "lines": [
+        "_parser:856",
+        "_parser:89",
+        "string:3",
+        "__init__:289",
+        "__init__:350",
+        "_compiler:748",
+        "_parser:980",
+        "_parser:459",
+        "_parser:858"
+      ]
+    }
+  }
+}
