@@ -273,6 +273,15 @@ def test_functions_from_other_files():
     assert [(r.file, r.line) for r in check(files)] == [("b.py", 3)]
 
 
+def test_files_with_the_same_name():
+    maybe, never = "def find(x):\n    if x:\n        return x\n", "def find(x):\n    return 'a'\n"
+    util = [("p/a/util.py", maybe), ("p/b/util.py", never)]
+    for files in (util, util[::-1]):
+        for place, where, reports in (("a", "p.a.util", 1), ("b", "p.b.util", 0), ("a", ".util", 1), ("b", ".util", 0), ("a", "..b.util", 0), ("a", "util", 0), ("a", "other.util", 0)):  # fmt: skip
+            main = f"from {where} import find\ndef f(x):\n    return find(x).go\n"
+            assert len(check({**dict(files), f"p/{place}/main.py": main})) == reports, where
+
+
 def test_recursion_ends():
     assert lines("def f(n):\n    if n:\n        return f(n - 1)\n    return None\n\ndef g(n):\n    return f(n).x\n") == [7]  # fmt: skip
 
