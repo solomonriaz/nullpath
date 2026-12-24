@@ -176,7 +176,8 @@ class Module:
     def __init__(self, name: str, source: str) -> None:
         self.name, self.tree = name, ast.parse(source)
         self.bases: dict[str, list[str]] = {}
-        self.imports: dict[str, tuple[str, str]] = {}  # local name -> file, name there
+        # local name -> is it relative, path of the file, name there
+        self.imports: dict[str, tuple[bool, tuple[str, ...], str]] = {}
         self.all: list[Function] = []
         self._collect(self.tree.body, "")
         names = [f"{f.owner}.{f.node.name}".lstrip(".") for f in self.all]
@@ -192,9 +193,11 @@ class Module:
                 self.bases[node.name] = [b for b in map(path_of, node.bases) if b]
                 self._collect(node.body, node.name)
             elif isinstance(node, ast.ImportFrom):
+                where = tuple(node.module.split(".")) if node.module else ()
+                if node.level:  # starts at the folder of this file
+                    where = Path(self.name).parts[: -node.level] + where
                 for name in node.names:
-                    where = (node.module or "").rsplit(".", 1)[-1]
-                    self.imports[name.asname or name.name] = (where, name.name)
+                    self.imports[name.asname or name.name] = (bool(node.level), where, name.name)
             elif not isinstance(node, ast.expr):
                 self._collect(ast.iter_child_nodes(node), owner)
 
@@ -202,7 +205,10 @@ class Module:
 class Checker:
     def __init__(self, sources: dict[str, str]) -> None:
         self.modules = {name: Module(name, text) for name, text in sources.items()}
-        self.by_stem = {Path(name).stem: m for name, m in self.modules.items()}
+        self.by_path = {Path(name).with_suffix("").parts: m for name, m in self.modules.items()}
+        self.by_stem: dict[str, list[tuple[str, ...]]] = {}
+        for path in self.by_path:
+            self.by_stem.setdefault(path[-1], []).append(path)
         self.outcomes: dict[Function, list[Outcome] | None] = {}
         self.reports: dict[tuple[str, int, int], Report] = {}
 
@@ -219,6 +225,13 @@ class Checker:
             self.outcomes[function] = Walk(self, function).outcomes()
         return self.outcomes[function]
 
+    def imported(self, relative: bool, where: tuple[str, ...]) -> Module | None:
+        """The file behind an import. We may see only a part of its path, or a longer one."""
+        if relative:
+            return self.by_path.get(where)
+        fits = [p for p in self.by_stem.get(where[-1], []) if all(a == b for a, b in zip(p[::-1], where[::-1]))]  # fmt: skip
+        return self.by_path[fits[0]] if len(fits) == 1 else None  # with two, nobody knows
+
     def find(self, module: Module, owner: str, name: str) -> tuple[Function, int] | None:
         """The function behind a call, if it is one of ours, and how many arguments come before the
         written ones (1 for self)."""
@@ -228,8 +241,9 @@ class Checker:
         elif "." not in name:
             function = module.functions.get(name)
             if not function and name in module.imports:
-                file, there = module.imports[name]
-                function = self.by_stem[file].functions.get(there) if file in self.by_stem else None
+                *where, there = module.imports[name]
+                file = self.imported(*where)
+                function = file.functions.get(there) if file else None
         elif name.startswith("self.") and name.count(".") == 1 and owner:
             method, seen, queue = name[5:], set(), [owner]
             if any(
